@@ -39,19 +39,15 @@ Focus on architectural decisions, mechanisms, and trade-offs.
 Write in Persian and keep English technical terms.
 ```
 
-If you do not specify your background or goals, AIR uses relevant context and asks focused questions when necessary.
+AIR uses relevant context and asks focused questions if your background or goals are unclear.
 
 ## Why AIR?
 
-A technical book can contain hundreds of pages of valuable ideas mixed with familiar material and repeated explanations. A single summary often loses the reasoning and examples that make those ideas useful.
-
-AIR combines three approaches:
+Long books can bury unfamiliar ideas in material you already know. AIR combines three approaches:
 
 - **Hierarchical summarization** — build a map of the book before studying individual concepts.
 - **Incremental learning** — each deeper level adds knowledge, with optional reminders of earlier material.
 - **Adaptive reading** — vary the number of levels and the depth of each topic based on the source and the reader.
-
-The goal is to make independent study easier without sacrificing the author's important arguments, examples, and caveats.
 
 ## See AIR in action
 
@@ -68,7 +64,7 @@ Here is an illustrative passage in AIR's default Persian writing style:
 
 > برای کاهش `Temporal Coupling`، می‌توان بعضی ارتباطات میان سرویس‌ها را ناهم‌زمان کرد. در این حالت، اختلال یک سرویس لزوماً سرویس دیگر را متوقف نمی‌کند. با این حال، باید هزینه‌هایی مانند `Eventual Consistency` و مدیریت پیام‌های تکراری را در نظر گرفت.
 
-The four levels above are illustrative. A dense topic may need more depth; a familiar one may need only a brief reminder. Each level should be useful even if you stop reading there.
+The number of levels is adaptive. A familiar topic may need only a reminder, while a complex one may deserve several levels.
 
 ## What you get
 
@@ -76,7 +72,7 @@ The four levels above are illustrative. A dense topic may need more depth; a fam
 - **Natural Persian prose:** English technical terms such as Coupling, Cohesion, and Dependency Injection remain intact.
 - **Meaningful visuals:** useful source figures, redrawn technical diagrams, or clearly identified AI illustrations, where appropriate.
 - **Focused reading:** source locations, optional explanations, and prerequisite reminders stay outside the main reading flow.
-- **Offline reader:** responsive RTL layout with bidirectional text, LTR code blocks, embedded images, light/dark styling, and chapter navigation.
+- **Offline reader:** responsive RTL layout with bidirectional text, LTR code blocks, embedded images, light/dark styling, and level navigation.
 - **Reading progress:** mark sections as read, already familiar, or worth revisiting; resume where you left off when browser storage is available.
 
 ## How AIR works
@@ -100,20 +96,11 @@ The Skills CLI installer additionally requires Node.js (see its [requirements](h
 
 ## FAQ
 
-**Do I need to know Persian?**  
-Persian with English technical terms is the default. You can request another language; the agent is responsible for adapting the content and reader presentation.
+**Which formats are supported?**  
+The extractor supports PDF, EPUB, UTF-8 TXT, and Markdown. Scans require OCR; complex figures and tables require inspection. HTML is the implemented output renderer. You can also request DOCX, PDF, or EPUB through the agent's document tools.
 
-**What file formats are supported?**  
-The bundled extractor supports PDF, EPUB, UTF-8 TXT, and Markdown. HTML is the implemented output renderer. The skill includes guidance for agent-driven DOCX, PDF, and EPUB exports, although those workflows have not been independently tested.
-
-**Does it handle scanned books and illustrations?**  
-Scanned pages require OCR or another document reader. Complex figures, tables, and code require inspection against the original. AIR instructs the agent to report substantive extraction gaps.
-
-**Can I read without an AI agent?**  
-Yes, once the HTML edition has been generated. Progress depends on local browser storage and is specific to the browser and file location. The content remains readable when storage is unavailable.
-
-**Is the entire process offline?**  
-The bundled extraction and rendering utilities work on local files. AI processing depends on the host and model you use; the generated HTML reader does not require a server or network connection. Only provide source material you are authorized to process.
+**Is AIR offline?**  
+The generated HTML works offline. AI processing depends on the host and model you use. Progress is stored per browser and file location; reading still works without storage. Only provide material you are authorized to process.
 
 ## Repository
 
@@ -122,7 +109,7 @@ The bundled extraction and rendering utilities work on local files. AI processin
 - [references/edition.md](references/edition.md) — edition schema and export guidance.
 - [scripts/extract.py](scripts/extract.py) — source text and location manifest.
 - [scripts/render.py](scripts/render.py) and [assets/reader.html](assets/reader.html) — offline HTML renderer and reading interface.
-- [agents/openai.yaml](agents/openai.yaml) — agent-facing installation metadata.
+- [agents/openai.yaml](agents/openai.yaml) — agent interface metadata.
 
 <details>
 <summary>Run the utilities directly</summary>
@@ -141,5 +128,5 @@ Keep source books, reader profiles, and generated editions in a separate working
 
 AIR is an early implementation. PDF/EPUB extraction, RTL/BiDi layout, mobile and desktop reading, offline navigation, and local progress have been exercised with small samples. Full-length book processing and alternative export formats still need end-to-end validation. The Skills CLI install path follows its documented repository format and has not been tested end-to-end for AIR.
 
-For bugs or suggestions, [open an issue](https://github.com/Matin-Hn/adaptive-incremental-reading/issues). Useful reports include the source format, reading goal, and an authorized, minimal example of the expected and actual behavior. Please avoid uploading private or copyrighted book content.
+[Report a bug or suggest an improvement](https://github.com/Matin-Hn/adaptive-incremental-reading/issues) with the source format, reading goal, and a minimal example you have permission to share.
 
