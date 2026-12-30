@@ -1,156 +1,145 @@
 # AIR — Adaptive Incremental Reading
 
-An agent skill for turning long technical books into personalized, layered reading editions, with natural Persian prose, English technical terminology, and a self-contained offline reader.
+**Read technical books from the big picture to the details, at your own depth.**
 
-AIR is designed for software engineers and other technical readers who prefer top-down learning and want to spend more of their reading time on ideas they have yet to understand.
+AIR is an [Agent Skill](https://agentskills.io/) that turns a book into a personalized reading edition. It builds knowledge incrementally, adapts to what you already know, and defaults to fluent Persian with English technical terminology preserved.
 
-## Why AIR?
+The result is a self-contained HTML file you can read offline, at your own pace.
 
-Technical books often introduce familiar concepts, repeat explanations, or take many pages to get to the most useful detail. Conventional summaries can also lose the author's reasoning, examples, and important trade-offs.
+[Quick start](#quick-start) · [Example](#see-air-in-action) · [What you get](#what-you-get) · [How it works](#how-air-works) · [Limitations](#current-status)
 
-AIR combines hierarchical summarization, progressive disclosure, and reader-aware compression. It aims to improve understanding per unit of cognitive effort.
+## Quick start
 
-| Principle | How AIR applies it |
-| --- | --- |
-| Top-down learning | Start with the book's central problem, mental model, and connections between concepts. |
-| Incremental levels | Each deeper level adds meaningful knowledge. Short prerequisite reminders remain available without repeating entire explanations. |
-| Adaptive depth | Determine the number of levels and the depth of each topic from the book, the reader's goal, and evidence of prior knowledge. |
-| Terminology preservation | Keep terms such as Coupling, Cohesion, and Dependency Injection in English within natural Persian sentences. |
-| Source fidelity | Preserve significant examples, reasoning, caveats, and trade-offs. Keep source locations in an optional appendix. |
-| Independent reading | Produce an offline HTML edition with RTL/BiDi rendering, illustrations, and reading progress. |
+Install AIR with the [Skills CLI](https://github.com/vercel-labs/skills):
 
-## Installation
+```bash
+npx skills add Matin-Hn/adaptive-incremental-reading -g
+```
 
-Clone this repository into your personal agent skills directory. For Codex, a typical local installation is:
+Select your agent when prompted. Omit `-g` for a project-specific installation.
+
+<details>
+<summary>Manual installation for Codex</summary>
 
 ```bash
 mkdir -p ~/.agents/skills
 git clone https://github.com/Matin-Hn/adaptive-incremental-reading.git ~/.agents/skills/adaptive-incremental-reading
 ```
 
-Open a new conversation and invoke the skill. For other Agent Skills-compatible clients, place the repository in the client's documented skills directory. Keep the references, scripts, and assets beside `SKILL.md`.
+Open a new conversation after installing. Other Agent Skills-compatible clients can use their own skills directory. Keep the entire skill folder together.
 
-## Usage
+</details>
 
-Provide a book or excerpt that the agent can access, then ask:
+Give your agent a PDF, EPUB, or other supported text and a prompt like this:
 
 ```text
 Use $adaptive-incremental-reading to prepare this book for independent study.
-I understand basic backend development. Focus on the architecture decisions
-and trade-offs that are new to me. Use Persian with English technical terms.
+I know the basics of backend development.
+Focus on architectural decisions, mechanisms, and trade-offs.
+Write in Persian and keep English technical terms.
 ```
 
-Or in Persian:
+If you do not specify your background or goals, AIR uses relevant context and asks focused questions when necessary.
 
-<div dir="rtl">
+## Why AIR?
 
-> با اسکیل AIR این کتاب را به یک نسخهٔ مطالعاتی مستقل تبدیل کن. ابتدا تصویر کلی را ارائه بده و در هر سطح دانش جدیدی اضافه کن. متن فارسی روان باشد و اصطلاحات تخصصی انگلیسی حفظ شوند.
+A technical book can contain hundreds of pages of valuable ideas mixed with familiar material and repeated explanations. A single summary often loses the reasoning and examples that make those ideas useful.
 
-</div>
+AIR combines three approaches:
 
-You can specify your existing knowledge, desired scope, preferred language, output format, and learning goals. If those details are missing, the agent should infer only what the available context supports and ask focused questions when the answers would materially change the edition.
+- **Hierarchical summarization** — build a map of the book before studying individual concepts.
+- **Incremental learning** — each deeper level adds knowledge, with optional reminders of earlier material.
+- **Adaptive reading** — vary the number of levels and the depth of each topic based on the source and the reader.
 
-## Example: Coupling
+The goal is to make independent study easier without sacrificing the author's important arguments, examples, and caveats.
 
-An illustrative reading path might look like this:
+## See AIR in action
 
-| Level | New knowledge |
+Suppose you are studying Coupling in a software architecture book. Instead of repeating the same definition at increasing lengths, a reading path might progress like this:
+
+| Level | What you learn |
 | --- | --- |
-| 1 — Mental model | Understand how a change to one component may affect other components. |
-| 2 — Mechanisms | Explore dependencies on data structures, behavior, and synchronous availability. |
-| 3 — Trade-offs | Understand how asynchronous communication can reduce temporal dependencies while introducing eventual consistency and message-handling complexity. |
-| 4 — Application | Recognize problematic dependencies in a real codebase and evaluate alternative designs. |
+| 1 · Mental model | A change to one component can require changes to others. |
+| 2 · Mechanism | Components can depend on each other's availability, even when their data contracts are stable. |
+| 3 · Trade-offs | Asynchronous messaging can reduce Temporal Coupling, while introducing Eventual Consistency and complex failure handling. |
+| 4 · Application | Examine which dependencies in your codebase require synchronous responses and evaluate alternatives. |
 
-This is an example, not a prescribed four-level structure. AIR can use fewer or more levels, and a reader can go deeper into one topic without studying every other topic at the same depth.
+Here is an illustrative passage in AIR's default Persian writing style:
 
-<div dir="rtl">
+> برای کاهش `Temporal Coupling`، می‌توان بعضی ارتباطات میان سرویس‌ها را ناهم‌زمان کرد. در این حالت، اختلال یک سرویس لزوماً سرویس دیگر را متوقف نمی‌کند. با این حال، باید هزینه‌هایی مانند `Eventual Consistency` و مدیریت پیام‌های تکراری را در نظر گرفت.
 
-نمونهٔ متن فارسی:
+The four levels above are illustrative. A dense topic may need more depth; a familiar one may need only a brief reminder. Each level should be useful even if you stop reading there.
 
-برای کاهش `Temporal Coupling` می‌توان بعضی ارتباطات بین سرویس‌ها را به‌صورت `Asynchronous` انجام داد. با این انتخاب، اختلال یک سرویس لزوماً اجرای سرویس دیگر را متوقف نمی‌کند، اما مدیریت `Eventual Consistency` و پیام‌های تکراری اهمیت بیشتری پیدا می‌کند.
+## What you get
 
-</div>
+- **Personalized content:** compact treatment of familiar concepts and more detail for new ones.
+- **Natural Persian prose:** English technical terms such as Coupling, Cohesion, and Dependency Injection remain intact.
+- **Meaningful visuals:** useful source figures, redrawn technical diagrams, or clearly identified AI illustrations, where appropriate.
+- **Focused reading:** source locations, optional explanations, and prerequisite reminders stay outside the main reading flow.
+- **Offline reader:** responsive RTL layout with bidirectional text, LTR code blocks, embedded images, light/dark styling, and chapter navigation.
+- **Reading progress:** mark sections as read, already familiar, or worth revisiting; resume where you left off when browser storage is available.
 
-## Reading experience
+## How AIR works
 
-The default deliverable is a single HTML file that can be opened locally in a modern browser without a server or internet connection.
+1. Inspect the source and the reader's existing knowledge.
+2. Map the book's concepts, dependencies, arguments, and relevant visuals.
+3. Choose the depth of each topic, then organize it into incremental levels.
+4. Write and verify the edition, keeping AI additions distinct from the author's ideas.
+5. Render the edition in the requested format.
 
-- Right-to-left Persian paragraphs with isolated left-to-right English terms and code.
-- Linear reading across levels, with links to deeper material on a specific topic.
-- Optional prerequisite reminders, AI explanations, and source references.
-- Embedded local images and diagrams, with their origin identified.
-- Reading status: read, already familiar, or revisit later.
-- Resume and progress saved in browser storage when available.
-- Responsive layout, system light/dark theme, and print styling.
+The agent handles reading, interpretation, translation, and editorial judgment. The bundled Python utilities extract text and render the offline HTML; they do not call a model themselves.
 
-Progress is local to the browser and file location. If storage is unavailable, the edition remains readable and progress lasts only for the open session.
+## Requirements
 
-## How it works
+- An Agent Skills-compatible client with access to the source.
+- Python 3.9+ for the bundled utilities.
+- Poppler (`pdftotext`) for PDF extraction. On Debian/Ubuntu, install `poppler-utils`.
+- A modern browser for the HTML reader.
 
-```text
-Source book + reader context
-          |
-          v
-Extract and inspect source material
-          |
-          v
-Map concepts, dependencies, and coverage
-          |
-          v
-Plan adaptive, incremental levels
-          |
-          v
-Draft in the requested language and verify fidelity
-          |
-          v
-Render a self-contained reading edition
-```
+The Skills CLI installer additionally requires Node.js (see its [requirements](https://github.com/vercel-labs/skills#quick-start)).
 
-The agent performs analysis, editorial decisions, translation, and quality checks. Python utilities handle extraction and HTML rendering; they do not call an AI model themselves.
+## FAQ
 
-## Repository layout
+**Do I need to know Persian?**  
+Persian with English technical terms is the default. You can request another language; the agent is responsible for adapting the content and reader presentation.
 
-```text
-.
-├── SKILL.md                 # Main workflow and quality rules
-├── agents/openai.yaml       # Agent interface metadata
-├── references/
-│   ├── editorial.md         # Persian prose and terminology policy
-│   └── edition.md           # Content schema and export instructions
-├── scripts/
-│   ├── extract.py           # Source extraction and location manifest
-│   └── render.py            # Offline HTML renderer
-└── assets/
-    └── reader.html          # RTL reading interface
-```
+**What file formats are supported?**  
+The bundled extractor supports PDF, EPUB, UTF-8 TXT, and Markdown. HTML is the implemented output renderer. The skill includes guidance for agent-driven DOCX, PDF, and EPUB exports, although those workflows have not been independently tested.
 
-## Requirements and utilities
+**Does it handle scanned books and illustrations?**  
+Scanned pages require OCR or another document reader. Complex figures, tables, and code require inspection against the original. AIR instructs the agent to report substantive extraction gaps.
 
-- An agent that supports Agent Skills and can access local source files.
-- Python 3.9 or later for the bundled utilities.
-- Poppler's `pdftotext` for PDF text extraction (on Debian/Ubuntu, install `poppler-utils`).
-- A modern browser for HTML reading.
+**Can I read without an AI agent?**  
+Yes, once the HTML edition has been generated. Progress depends on local browser storage and is specific to the browser and file location. The content remains readable when storage is unavailable.
 
-Extract a supported local document into a new directory:
+**Is the entire process offline?**  
+The bundled extraction and rendering utilities work on local files. AI processing depends on the host and model you use; the generated HTML reader does not require a server or network connection. Only provide source material you are authorized to process.
+
+## Repository
+
+- [SKILL.md](SKILL.md) — workflow, adaptive depth, and quality checks.
+- [references/editorial.md](references/editorial.md) — terminology and writing rules.
+- [references/edition.md](references/edition.md) — edition schema and export guidance.
+- [scripts/extract.py](scripts/extract.py) — source text and location manifest.
+- [scripts/render.py](scripts/render.py) and [assets/reader.html](assets/reader.html) — offline HTML renderer and reading interface.
+- [agents/openai.yaml](agents/openai.yaml) — agent-facing installation metadata.
+
+<details>
+<summary>Run the utilities directly</summary>
 
 ```bash
 python3 scripts/extract.py book.pdf extracted-book
-```
-
-The extractor supports PDF, EPUB, UTF-8 TXT, and Markdown. Scanned pages, complex tables, code, and figures may need additional inspection or OCR.
-
-After the agent prepares an edition JSON according to [the schema](references/edition.md), render it with:
-
-```bash
+# Have an agent prepare edition.json using references/edition.md.
 python3 scripts/render.py edition.json book-air.html
 ```
 
-Use a separate working directory for book content and generated editions. The skill folder should contain only reusable resources.
+Keep source books, reader profiles, and generated editions in a separate working directory.
 
-## Current status and limitations
+</details>
 
-AIR is an initial implementation. Basic PDF/EPUB extraction, Persian/English rendering, mobile/desktop layouts, offline navigation, and progress persistence have been tested with small illustrative samples. End-to-end processing of a full-length book has not yet been validated.
+## Current status
 
-HTML is the implemented default renderer. DOCX, PDF, and EPUB output can be requested, and the skill includes guidance for agent-driven exports, but those alternative export workflows have not been independently tested. Output quality depends on the source, extraction quality, the agent's reasoning, and the available reader context.
+AIR is an early implementation. PDF/EPUB extraction, RTL/BiDi layout, mobile and desktop reading, offline navigation, and local progress have been exercised with small samples. Full-length book processing and alternative export formats still need end-to-end validation. The Skills CLI install path follows its documented repository format and has not been tested end-to-end for AIR.
 
-Use only source material you are authorized to process. This repository does not include any published books or private reader profiles.
+For bugs or suggestions, [open an issue](https://github.com/Matin-Hn/adaptive-incremental-reading/issues). Useful reports include the source format, reading goal, and an authorized, minimal example of the expected and actual behavior. Please avoid uploading private or copyrighted book content.
+
