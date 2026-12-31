@@ -25,7 +25,7 @@ Create an actual independent reading edition. Default to natural Persian, origin
 
 ## Write and illustrate
 
-Read [the editorial rules](references/editorial.md) before drafting. Preserve the author's meaning in the main reading path. Put AI explanations in optional, clearly marked notes. Avoid inline citations, source arrows, scores, reading assignments, processing logs and repeated claim labels. Keep stable source locators in a separate collapsed appendix. Leave optional exercises and glossaries out unless useful.
+Read [the editorial rules](references/editorial.md) before drafting. For Persian, record source expressions and their technical senses by passage, including common words used as operations, roles and metrics. Keep those expressions in English throughout the edition. Explain unfamiliar mechanisms briefly in natural Persian at first use. Preserve the author's meaning in the main reading path. Put AI explanations in optional, clearly marked notes. Avoid inline citations, source arrows, scores, reading assignments, processing logs and repeated claim labels. Keep stable source locators in a separate collapsed appendix. Leave optional exercises and glossaries out unless useful.
 
 Look for visuals that teach a relationship, sequence, topology or comparison. Prefer a relevant readable source figure. If it needs simplification, redraw the verified relationships. Use an original AI illustration when it helps explain something the source does not show. Include informative visuals where useful, preserve labels and arrow direction, and distinguish the three origins. Never fabricate an inaccessible source diagram or its values. Make the text understandable without the visual.
 
@@ -36,5 +36,6 @@ Read [the edition schema and export instructions](references/edition.md). Build 
 Before delivery, check:
 - Match the major concepts, including early foundations used in later chapters, against the coverage ledger. Recheck claims, caveats, computed units and selected visuals against the source. Flag source inconsistencies separately.
 - Read each topic across levels. Remove semantic repetition, unexplained jumps and redundant examples. Read the first level alone and ensure it teaches something concrete. Read the deepest path without needing the original.
+- For Persian drafts and revisions, run `python3 PATH_TO_SKILL/scripts/review_terms.py EDITION.json` before rendering. Add repeated `--also "phrase"` options for book-specific translation risks. Review hits against the source, then inspect the final reading surface as described in the editorial rules. If the script cannot run, perform the same review manually.
 - Check Persian flow aloud, term consistency and mixed-direction punctuation. Validate media, layout and navigation. Keep the reader usable if storage is unavailable. Distinguish read, previously known and revisit. Do not equate coverage with mastery.
 - Deliver the requested file, scope and any material gaps or unverified rendering. Keep working files private unless requested. For partial work state where to continue. Never require the reader to return to chat to access completed content.
